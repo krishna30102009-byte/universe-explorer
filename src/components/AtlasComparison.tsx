@@ -133,7 +133,7 @@ export function AtlasComparison({ onSelectPlanet, onJumpTop }: AtlasComparisonPr
         </div>
 
         <footer className="site-footer">
-          <span>HELIOS VII · Procedural WebGL Planetary Atlas</span>
+          <span>ORBITA VII · Procedural WebGL Planetary Atlas</span>
           <span>Keys: ↑ ↓ navigate · 1–7 jump · Drag space to orbit</span>
           <button
             onClick={onJumpTop}

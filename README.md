@@ -1,4 +1,4 @@
-# HELIOS VII — Interactive 3D Planetary Atlas
+# ORBITA VII — Interactive 3D Planetary Atlas
 
 A cinematic, scroll-driven 3D web experience exploring **Mercury, Venus, Earth, Mars, Jupiter, Saturn, and Neptune**. Built with React, TypeScript, Vite, Three.js, custom GLSL shaders, procedural 3D-noise planetary textures, and Framer Motion.
 

@@ -101,7 +101,7 @@ body {
   background-size: 3px 3px;
 }
 
-/* Opening Loader Overlay */
+/* Opening Loader Overlay — Live 7-Planet Orrery */
 .opening-overlay {
   position: fixed;
   inset: 0;
@@ -110,82 +110,124 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 45%, #0a1020 0%, #03050a 65%);
+  background: radial-gradient(circle at 50% 44%, #0b1328 0%, #03050a 62%);
   padding: 2rem;
+  overflow: hidden;
 }
 
-.opening-emblem {
+.opening-nebula {
+  position: absolute;
+  width: min(620px, 95vw);
+  height: min(620px, 95vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(92, 148, 255, 0.14) 0%,
+    rgba(232, 185, 116, 0.06) 35%,
+    rgba(3, 5, 10, 0) 68%
+  );
+  pointer-events: none;
+  filter: blur(28px);
+}
+
+.opening-orrery {
   position: relative;
-  width: 96px;
-  height: 96px;
-  margin-bottom: 2.25rem;
+  width: 212px;
+  height: 212px;
+  margin-bottom: 2.2rem;
   display: grid;
   place-items: center;
 }
 
-.opening-ring {
-  position: absolute;
-  inset: 0;
+.opening-sun {
+  position: relative;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: radial-gradient(circle at 38% 38%, #fffdf5 0%, #ffd996 55%, #f09d42 100%);
+  box-shadow: 0 0 22px rgba(255, 210, 130, 0.85), 0 0 60px rgba(255, 175, 95, 0.4),
+    0 0 110px rgba(100, 160, 255, 0.18);
+  z-index: 2;
 }
 
-.opening-ring-inner {
+.opening-orbit-ring {
   position: absolute;
-  inset: 14px;
   border-radius: 50%;
-  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  pointer-events: none;
 }
 
-.opening-core {
-  width: 12px;
-  height: 12px;
+.opening-orbit-arm {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.opening-planet-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: #f6f8ff;
-  box-shadow: 0 0 28px rgba(145, 190, 255, 0.85), 0 0 70px rgba(125, 174, 255, 0.38);
 }
 
 .opening-title {
+  position: relative;
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-size: clamp(1.5rem, 3.2vw, 2.3rem);
   font-weight: 500;
   letter-spacing: 0.34em;
   text-transform: uppercase;
   padding-left: 0.34em;
   margin-bottom: 0.65rem;
+  background: linear-gradient(180deg, #ffffff 15%, rgba(208, 222, 248, 0.72) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .opening-subtitle {
+  position: relative;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 2rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.85rem;
 }
 
 .opening-bar {
-  width: min(260px, 72vw);
-  height: 1px;
-  background: rgba(255, 255, 255, 0.14);
-  overflow: hidden;
   position: relative;
+  width: min(260px, 72vw);
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
 }
 
 .opening-bar-fill {
   position: absolute;
   inset: 0 auto 0 0;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.35), #ffffff);
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5caeff, #e6cfa0 55%, #ffffff);
+  box-shadow: 0 0 14px rgba(130, 185, 255, 0.85);
 }
 
-.opening-percent {
+.opening-meta {
+  position: relative;
   margin-top: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  color: var(--text-secondary);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.opening-meta-sep {
+  opacity: 0.45;
 }
 
 /* Top Navbar */

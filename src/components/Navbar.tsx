@@ -32,7 +32,7 @@ export function Navbar({
     >
       <button className="navbar-brand" onClick={onJumpTop} aria-label="Return to top">
         <span className="brand-dot" />
-        <span>Helios VII</span>
+        <span>Orbita VII</span>
       </button>
 
       <nav className="navbar-center" aria-label="Planet navigation">
