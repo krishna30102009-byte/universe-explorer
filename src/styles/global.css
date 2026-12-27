@@ -101,7 +101,7 @@ body {
   background-size: 3px 3px;
 }
 
-/* Opening Loader Overlay — Live 7-Planet Orrery */
+/* Opening Loader Overlay — Scroll-to-Enter 3D Solar Orrery */
 .opening-overlay {
   position: fixed;
   inset: 0;
@@ -110,50 +110,54 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 44%, #0b1328 0%, #03050a 62%);
   padding: 2rem;
   overflow: hidden;
+  will-change: opacity;
 }
 
 .opening-nebula {
   position: absolute;
-  width: min(620px, 95vw);
-  height: min(620px, 95vw);
+  width: min(720px, 100vw);
+  height: min(720px, 100vw);
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(92, 148, 255, 0.14) 0%,
-    rgba(232, 185, 116, 0.06) 35%,
+    rgba(92, 148, 255, 0.16) 0%,
+    rgba(232, 185, 116, 0.08) 34%,
     rgba(3, 5, 10, 0) 68%
   );
   pointer-events: none;
-  filter: blur(28px);
+  filter: blur(32px);
+  will-change: transform, opacity;
 }
 
 .opening-orrery {
-  position: relative;
-  width: 212px;
-  height: 212px;
-  margin-bottom: 2.2rem;
+  position: absolute;
+  width: 300px;
+  height: 300px;
   display: grid;
   place-items: center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  will-change: transform;
 }
 
 .opening-sun {
   position: relative;
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: radial-gradient(circle at 38% 38%, #fffdf5 0%, #ffd996 55%, #f09d42 100%);
-  box-shadow: 0 0 22px rgba(255, 210, 130, 0.85), 0 0 60px rgba(255, 175, 95, 0.4),
-    0 0 110px rgba(100, 160, 255, 0.18);
+  box-shadow: 0 0 28px rgba(255, 210, 130, 0.9), 0 0 70px rgba(255, 175, 95, 0.45),
+    0 0 130px rgba(100, 160, 255, 0.22);
   z-index: 2;
+  will-change: transform;
 }
 
 .opening-orbit-ring {
   position: absolute;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   pointer-events: none;
 }
 
@@ -167,8 +171,49 @@ body {
   position: absolute;
   top: 0;
   left: 50%;
-  transform: translate(-50%, -50%);
   border-radius: 50%;
+}
+
+.opening-copy {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 16.5rem;
+  will-change: transform, opacity;
+}
+
+.opening-ready-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.opening-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(12, 18, 34, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+}
+
+.opening-enter-btn:hover {
+  border-color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
 }
 
 .opening-title {

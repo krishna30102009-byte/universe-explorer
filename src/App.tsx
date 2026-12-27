@@ -17,6 +17,7 @@ export function App() {
   const sceneRef = useRef<SolarScene | null>(null);
 
   const [loading, setLoading] = useState(true);
+  const [entered, setEntered] = useState(false);
   const [loadProgress, setLoadProgress] = useState(4);
   const [loadLabel, setLoadLabel] = useState('Initializing WebGL renderer');
 
@@ -141,7 +142,13 @@ export function App() {
 
   return (
     <>
-      <OpeningSequence visible={loading} progress={loadProgress} label={loadLabel} />
+      <OpeningSequence
+        ready={!loading}
+        entered={entered}
+        progress={loadProgress}
+        label={loadLabel}
+        onEntered={() => setEntered(true)}
+      />
 
       {/* Full-viewport persistent 3D universe */}
       <div ref={canvasHostRef} className="space-canvas-wrap" />
@@ -197,8 +204,8 @@ export function App() {
             <motion.div
               className="hero-eyebrow"
               initial={{ opacity: 0, x: -16 }}
-              animate={!loading ? { opacity: 1, x: 0 } : { opacity: 0, x: -16 }}
-              transition={{ duration: 0.75, delay: 0.15, ease: EASE }}
+              animate={entered ? { opacity: 1, x: 0 } : { opacity: 0, x: -16 }}
+              transition={{ duration: 0.75, delay: 0.12, ease: EASE }}
             >
               <span className="eyebrow-line" />
               <span>Interactive WebGL Expedition · 07 Planets</span>
@@ -207,8 +214,8 @@ export function App() {
             <motion.h1
               className="hero-title"
               initial={{ opacity: 0, y: 28 }}
-              animate={!loading ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-              transition={{ duration: 0.9, delay: 0.25, ease: EASE }}
+              animate={entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
+              transition={{ duration: 0.9, delay: 0.22, ease: EASE }}
             >
               Seven Worlds.
               <span className="subtle">One Orbit.</span>
@@ -217,8 +224,8 @@ export function App() {
             <motion.p
               className="hero-copy"
               initial={{ opacity: 0, y: 20 }}
-              animate={!loading ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
+              animate={entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.8, delay: 0.36, ease: EASE }}
             >
               Scroll through a real-time 3D passage from sun-scorched Mercury to the supersonic
               cobalt twilight of Neptune — featuring procedural planetary surfaces, custom
@@ -228,8 +235,8 @@ export function App() {
             <motion.div
               className="hero-actions"
               initial={{ opacity: 0, y: 18 }}
-              animate={!loading ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-              transition={{ duration: 0.75, delay: 0.54, ease: EASE }}
+              animate={entered ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+              transition={{ duration: 0.75, delay: 0.5, ease: EASE }}
             >
               <button className="btn-primary" onClick={() => handleJumpToPlanet(0)}>
                 <span>Begin Descent</span>
@@ -244,8 +251,8 @@ export function App() {
           <motion.div
             className="hero-scroll-cue"
             initial={{ opacity: 0 }}
-            animate={!loading ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.9, delay: 0.8 }}
+            animate={entered ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.9, delay: 0.75 }}
           >
             <span>Scroll to explore</span>
             <motion.div
